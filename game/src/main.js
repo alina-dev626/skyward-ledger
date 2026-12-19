@@ -988,8 +988,8 @@ function drawHUD(t){
     text(`FINAL APPROACH — descend under 160 ft, centre the strip, speed < 205`,W/2,85,17,'#ffe9a8','center',true);
   }
   if(G.divertOffered){
-    panel(W/2-300,112,600,46,'rgba(90,20,30,0.9)','#ff8fa3');
-    text('⚠ STORM WALL AHEAD — press X to DIVERT (+25s) or push through',W/2,135,18,'#ffd6dd','center',true);
+    panel(W/2-270,112,540,46,'rgba(90,20,30,0.9)','#ff8fa3');
+    text('⚠ STORM WALL — X: DIVERT (+25s) · or push through',W/2,135,18,'#ffd6dd','center',true);
   }
   if(G.inThermal) text('▲ THERMAL LIFT ▲',W/2,H*0.66,20,'#ffb347','center',true);
   if(G.fuel<14) text('⚠ LOW FUEL — find a red FUEL can',W/2,H*0.70,19,'#ff8fa3','center',true);
@@ -1081,12 +1081,12 @@ function drawTitle(t){
   // mode buttons + season status
   MODES.forEach((m,i)=>{
     const x=56+i*398;
-    button(x,388,382,64,m.name,()=>{
+    button(x,388,382,64,(i===0?'▶ ':'')+m.name,()=>{
       G.mode=m.id;
       if(m.id==='campaign') G.screen='briefing';
       else if(m.id==='trial'){ G.fuelLoad=1; startFlight('trial',0); }
       else { G.fuelLoad=1; startFlight('free',Math.floor(Math.random()*6)); }
-    },{size:19});
+    },{size:19,fill:i===0?'#8a6a14':undefined,hot:'#ffe066'});
     text(m.desc,x+191,472,13.5,'#c9d6e3','center');
   });
 
